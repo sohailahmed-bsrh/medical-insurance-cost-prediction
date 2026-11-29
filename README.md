@@ -1,70 +1,75 @@
-# ⚕️ Healthcare Cost Prediction & Patient Risk Segmentation
+# Healthcare Insurance Cost Prediction & Risk Segmentation
 
-An actuarial healthcare expenditure and predictive risk stratification web application built with Python and Streamlit. This project analyzes 1,338 patient records to evaluate lifestyle cost multipliers (smoking, BMI, age), benchmark multiple machine learning regression algorithms, and cluster patients into actuarial risk tiers using K-Means clustering.
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![Status: Production](https://img.shields.io/badge/Status-Production%20Live-brightgreen.svg)](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+## Executive Overview
+An actuarial healthcare intelligence platform predicting annual medical expenditures and segmenting patient cohorts based on risk profiles.
 
----
-
-## 🌟 Key Features
-
-- **Expenditure Analytics Dashboard:** Tracks cohort size, mean annual premiums, median age, and lifestyle risk factors.
-- **The Smoker-BMI Multiplier:** Interactive visualizations illustrating how tobacco usage exponentially multiplies healthcare liabilities in patients with BMI > 30.
-- **Unsupervised Risk Segmentation (K-Means):** Groups patients into 3 distinct actuarial tiers (Low Risk, Moderate Risk, High Actuarial Risk) using combined Age, BMI, and Expenditure interactions.
-- **Live Actuarial Premium Estimator:** Real-time Gradient Boosting regression simulator forecasting annual premiums and calculating exact dollar surcharges attributable to tobacco use.
-- **Model Benchmark Suite:** Rigorous cross-model evaluation comparing Linear Regression, Ridge, Lasso, Random Forest, and Gradient Boosting ($R^2$, MAE, RMSE).
+🔗 **Live Public Application:** [https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
 
 ---
 
-## 📊 Analytical Insights
-
-1. **Tobacco Penalty:** Smokers pay an average premium nearly **4x higher** than comparable non-smokers.
-2. **Non-Linear Compounding:** Gradient Boosting achieves the superior $R^2 \approx 0.87$, successfully capturing the non-linear interaction between elevated BMI and smoking status that standard linear models miss.
-
----
-
-## 💻 Local Setup & Execution
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/sohailahmed-bsrh/medical-insurance-cost-prediction.git
-   cd medical-insurance-cost-prediction
-   ```
-
-2. **Create a virtual environment:**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Launch the Streamlit app:**
-   ```bash
-   streamlit run app.py
-   ```
+## Key Features & Analytics Capabilities
+- **Healthcare**: Healthcare Expenditure Dashboard tracking cost distributions across demographic tiers.
+- **Patient**: Patient Risk Clustering (K-Means) segmenting individuals into health risk profiles.
+- **Live**: Live Premium Cost Predictor providing real-time annual charge estimates.
+- **Comparative**: Comparative Model Benchmarks comparing R-squared, MAE, and RMSE metrics.
+- **Actuarial**: Actuarial Methodology documentation detailing the financial impact of smoking and lifestyle.
 
 ---
 
-## 🚀 Deployment on Streamlit Community Cloud
+## Dataset & Model Specifications
 
-1. Fork or push this repository to your GitHub account (`https://github.com/sohailahmed-bsrh/medical-insurance-cost-prediction`).
-2. Visit [share.streamlit.io](https://share.streamlit.io/) and log in with your GitHub account.
-3. Click **New app**.
-4. Select repository: `sohailahmed-bsrh/medical-insurance-cost-prediction`
-5. Branch: `main`
-6. Main file path: `app.py`
-7. Click **Deploy!**
+- **Dataset Description:** Actuarial Medical Cost dataset (1,338 records, 7 features including age, BMI, smoking status, children, region, and annual insurance charges).
+- **Model Architecture & Methodology:** Multivariate Linear and Polynomial Regression pipeline combined with K-Means clustering for patient health-risk tiering.
+- **Interface & Framework:** Built with Python, Streamlit, Plotly Express, and Scikit-Learn / Ultralytics.
 
 ---
 
-## 👤 Author
+## Local Setup & Installation
 
-**Sohail Ahmed**
-- **GitHub:** [@sohailahmed-bsrh](https://github.com/sohailahmed-bsrh)
-- **Portfolio:** [https://sohail.devsil.com](https://sohail.devsil.com)
+To run this application locally on your workstation:
+
+```bash
+# 1. Clone repository
+git clone https://github.com/sohailahmed-bsrh/medical-insurance-cost-prediction.git
+cd medical-insurance-cost-prediction
+
+# 2. Create and activate virtual environment
+python -m venv venv
+# On Windows:
+venv\Scripts\activate
+# On Linux/macOS:
+source venv/bin/activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Launch Streamlit application
+streamlit run app.py
+```
+
+The application will launch in your browser at `http://localhost:8501`.
+
+---
+
+## Cloud Deployment
+
+This repository is optimized for deployment on **Streamlit Community Cloud**:
+- **Main file path:** `app.py`
+- **Branch:** `main`
+- **Python version:** 3.10+
+- **Live Deployment URL:** [https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
+
+---
+
+## Author & Engineering Attribution
+
+**Sohail Ahmed**  
+AI & Data Science Engineer  
+- **GitHub:** [@sohailahmed-bsrh](https://github.com/sohailahmed-bsrh)  
+- **Portfolio:** [sohailahmed.devsil.com](https://sohailahmed.devsil.com)  
+- **LinkedIn:** [sohail-ahmed-bsrh](https://linkedin.com/in/sohail-ahmed-bsrh)

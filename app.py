@@ -15,7 +15,7 @@ from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="Healthcare Cost Prediction & Patient Segmentation | Sohail Ahmed",
-    page_icon="⚕️",
+    page_icon=None,
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -71,7 +71,7 @@ df_raw = load_data()
 # Sidebar Filters
 # ---------------------------------------------------------
 st.sidebar.image("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&q=80", use_container_width=True)
-st.sidebar.title("⚕️ Healthcare Cost Analytics")
+st.sidebar.title("Healthcare Cost Analytics")
 st.sidebar.markdown("**Portfolio Project by Sohail Ahmed**")
 st.sidebar.markdown("---")
 
@@ -168,11 +168,11 @@ best_model, benchmark_df, clustered_df, kmeans_model = train_insurance_models(df
 # Tabs Structure
 # ---------------------------------------------------------
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "📊 Healthcare Expenditure Dashboard",
-    "🧬 Patient Risk Clustering (K-Means)",
-    "🎯 Live Premium Cost Predictor",
-    "📈 Comparative Model Benchmarks",
-    "📖 Methodology & Documentation"
+    "Healthcare Expenditure Dashboard",
+    "Patient Risk Clustering (K-Means)",
+    "Premium Cost Predictor",
+    "Comparative Model Benchmarks",
+    "Methodology & Documentation"
 ])
 
 # ---------------------------------------------------------
@@ -307,12 +307,12 @@ with tab3:
         non_smoker_charge = best_model.predict(X_nonsmoker)[0]
         smoking_penalty = max(0.0, pred_charge - non_smoker_charge)
 
-        st.success(f"💰 **Estimated Annual Medical Premium:** `${pred_charge:,.2f}` (~`${pred_charge/12:,.2f}/month`)")
+        st.success(f"**Estimated Annual Medical Premium:** `${pred_charge:,.2f}` (~`${pred_charge/12:,.2f}/month`)")
 
         if is_smoker:
-            st.warning(f"🚬 **Smoking Surcharge Alert:** Approximately `${smoking_penalty:,.2f}/year` of this premium is directly attributable to tobacco usage.")
+            st.warning(f"**Smoking Surcharge Alert:** Approximately `${smoking_penalty:,.2f}/year` of this premium is directly attributable to tobacco usage.")
         else:
-            st.info(f"🌟 **Favorable Lifestyle Profile:** Non-smoker status saves an estimated `${pred_charge * 2.5:,.2f}` annually compared to an equivalent smoking profile.")
+            st.info(f"**Favorable Lifestyle Profile:** Non-smoker status saves an estimated `${pred_charge * 2.5:,.2f}` annually compared to an equivalent smoking profile.")
 
 # ---------------------------------------------------------
 # Tab 4: Model Benchmarks
