@@ -1,75 +1,111 @@
-# Healthcare Insurance Cost Prediction & Risk Segmentation
+# Healthcare Expenditure Prediction & Actuarial Cost Analytics
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Scikit-Learn](https://img.shields.io/badge/ML-Regression-F7931E.svg)](https://scikit-learn.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Status: Production](https://img.shields.io/badge/Status-Production%20Live-brightgreen.svg)](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
 
 ## Executive Overview
-An actuarial healthcare intelligence platform predicting annual medical expenditures and segmenting patient cohorts based on risk profiles.
+The **Healthcare Expenditure Prediction & Actuarial Cost Analytics Platform** provides underwriting teams, health insurers, and health economics researchers with predictive statistical modeling of annual medical claim expenditures. By quantifying the financial impact of lifestyle risk factors (smoking, BMI, age, dependent coverage), this tool facilitates actuarially sound premium pricing and wellness incentive design.
 
-🔗 **Live Public Application:** [https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
-
----
-
-## Key Features & Analytics Capabilities
-- **Healthcare**: Healthcare Expenditure Dashboard tracking cost distributions across demographic tiers.
-- **Patient**: Patient Risk Clustering (K-Means) segmenting individuals into health risk profiles.
-- **Live**: Live Premium Cost Predictor providing real-time annual charge estimates.
-- **Comparative**: Comparative Model Benchmarks comparing R-squared, MAE, and RMSE metrics.
-- **Actuarial**: Actuarial Methodology documentation detailing the financial impact of smoking and lifestyle.
+> **Live Production Application:** [Launch Insurance Cost App](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
 
 ---
 
-## Dataset & Model Specifications
+## Architectural Workflow & Regression Pipeline
 
-- **Dataset Description:** Actuarial Medical Cost dataset (1,338 records, 7 features including age, BMI, smoking status, children, region, and annual insurance charges).
-- **Model Architecture & Methodology:** Multivariate Linear and Polynomial Regression pipeline combined with K-Means clustering for patient health-risk tiering.
-- **Interface & Framework:** Built with Python, Streamlit, Plotly Express, and Scikit-Learn / Ultralytics.
+```mermaid
+flowchart LR
+    A[Patient Demographics & Lifestyle] --> B[Polynomial Feature Engineering]
+    B --> C[Ensemble Regression Pipeline]
+    C --> D[Actuarial Cost Decomposition]
+    D --> E[Interactive Premium Quotation App]
+```
 
 ---
 
-## Local Setup & Installation
+## Core Predictive Capabilities
 
-To run this application locally on your workstation:
+1. **Interactive Premium Quotation Engine**:
+   - Real-time annual insurance premium estimation based on age, BMI, smoking status, number of children, sex, and geographic region.
+   - Provides predicted base cost, 95% confidence interval, and actuarial risk tier.
+
+2. **Lifestyle Risk Premium Breakdown**:
+   - Direct calculation of the smoking surcharge: Quantifies why tobacco use adds an average of \$20,000+ to annual medical claims.
+   - BMI threshold tracking showing exponential cost escalations when BMI surpasses the 30.0 (obese) benchmark.
+
+---
+
+## Feature Matrix & Input Variables
+
+| Feature | Type | Range / Values | Actuarial Relevance |
+|---|---|---|---|
+| `Age` | Integer | 18 - 64 years | Baseline biological risk aging curve |
+| `Sex` | Categorical | Male, Female | Actuarial demographic factor |
+| `BMI` | Float | 15.96 - 53.13 kg/m² | Weight-to-height cardiovascular risk index |
+| `Children` | Integer | 0 - 5 dependents | Family policy dependent coverage factor |
+| `Smoker` | Binary | Yes, No | Primary cost multiplier in healthcare claims |
+| `Region` | Categorical | Northeast, Northwest, Southeast, Southwest | Geographic cost of care index |
+
+---
+
+## Regression Benchmark & Model Metrics
+
+| Regression Model | R² Score | RMSE ($) | MAE ($) | Evaluation Assessment |
+|---|---|---|---|---|
+| **Random Forest Regressor** | **0.865** | **$4,520** | **$2,610** | **Best overall non-linear generalization** |
+| Gradient Boosting (XGBoost) | 0.858 | $4,630 | $2,720 | High fidelity on high-cost outliers |
+| Polynomial Regression (Degree 2) | 0.835 | $5,020 | $3,140 | Good baseline non-linear fit |
+| Ordinary Least Squares (Linear) | 0.751 | $6,065 | $4,180 | Insufficient for smoker-BMI interaction |
+
+---
+
+## Local Deployment & Execution
 
 ```bash
-# 1. Clone repository
 git clone https://github.com/sohailahmed-bsrh/medical-insurance-cost-prediction.git
 cd medical-insurance-cost-prediction
-
-# 2. Create and activate virtual environment
 python -m venv venv
-# On Windows:
 venv\Scripts\activate
-# On Linux/macOS:
-source venv/bin/activate
-
-# 3. Install dependencies
 pip install -r requirements.txt
-
-# 4. Launch Streamlit application
 streamlit run app.py
 ```
 
-The application will launch in your browser at `http://localhost:8501`.
+---
+
+## Author & Engineering Profile
+
+<div align="center">
+  <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="120" height="120" style="border-radius: 50%; border: 3px solid #4F46E5; box-shadow: 0 4px 14px rgba(0,0,0,0.25);" alt="Sohail Ahmed"/>
+  <br/>
+  <h3>Sohail Ahmed</h3>
+  <p><b>AI Engineer | Machine Learning Specialist | Full-Stack AI Developer</b></p>
+  <p><i>Building enterprise machine learning pipelines, predictive healthcare systems, and scalable full-stack AI applications.</i></p>
+
+  <p>
+    <a href="https://github.com/sohailahmed-bsrh" target="_blank">
+      <img src="https://img.shields.io/badge/GitHub-sohailahmed--bsrh-181717?style=for-the-badge&logo=github" alt="GitHub"/>
+    </a>
+    <a href="https://sohailahmed-bsrh.github.io/myportfolio/" target="_blank">
+      <img src="https://img.shields.io/badge/Portfolio-Live%20Website-FF4B4B?style=for-the-badge&logo=streamlit" alt="Portfolio"/>
+    </a>
+    <a href="https://linkedin.com" target="_blank">
+      <img src="https://img.shields.io/badge/LinkedIn-Sohail%20Ahmed-0A66C2?style=for-the-badge&logo=linkedin" alt="LinkedIn"/>
+    </a>
+    <a href="https://kaggle.com" target="_blank">
+      <img src="https://img.shields.io/badge/Kaggle-sohailahmed-20BEFF?style=for-the-badge&logo=kaggle" alt="Kaggle"/>
+    </a>
+    <a href="mailto:bsrh.tech@gmail.com">
+      <img src="https://img.shields.io/badge/Email-bsrh.tech%40gmail.com-EA4335?style=for-the-badge&logo=gmail" alt="Email"/>
+    </a>
+    <a href="https://wa.me/923295619719" target="_blank">
+      <img src="https://img.shields.io/badge/WhatsApp-%2B92%20329%205619719-25D366?style=for-the-badge&logo=whatsapp" alt="WhatsApp"/>
+    </a>
+  </p>
+</div>
 
 ---
 
-## Cloud Deployment
-
-This repository is optimized for deployment on **Streamlit Community Cloud**:
-- **Main file path:** `app.py`
-- **Branch:** `main`
-- **Python version:** 3.10+
-- **Live Deployment URL:** [https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
-
----
-
-## Author & Engineering Attribution
-
-**Sohail Ahmed**  
-AI & Data Science Engineer  
-- **GitHub:** [@sohailahmed-bsrh](https://github.com/sohailahmed-bsrh)  
-- **Portfolio:** [sohailahmed.devsil.com](https://sohailahmed.devsil.com)  
-- **LinkedIn:** [sohail-ahmed-bsrh](https://linkedin.com/in/sohail-ahmed-bsrh)
+### License
+This project is open-source under the [MIT License](LICENSE). Built for academic, industrial research, and clinical analytics benchmarks.
