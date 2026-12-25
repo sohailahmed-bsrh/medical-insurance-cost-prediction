@@ -26,14 +26,16 @@ This project explores medical insurance costs through an interactive Streamlit d
 
 ## Data and method
 
-The dashboard loads `data/medical_insurance_data.csv`. The notebook uses `data/insurance.csv`. Model scores describe this bundled dataset and split; they should not be treated as validated pricing guidance for real insurance decisions.
+The dashboard loads `streamlit_app/data/medical_insurance_data.csv`. The notebook uses `streamlit_app/data/insurance.csv`. Model scores describe this bundled dataset and split; they should not be treated as validated pricing guidance for real insurance decisions.
 
 ## Project structure
 
+The root pp.py is a small compatibility entry point for the existing Streamlit deployment. The dashboard and its datasets live together under streamlit_app/.
+
 ```text
-app.py                              Streamlit dashboard
-data/medical_insurance_data.csv    Dashboard dataset
-data/insurance.csv                 Notebook dataset
+streamlit_app/app.py               Streamlit dashboard
+streamlit_app/data/medical_insurance_data.csv  Dashboard dataset
+streamlit_app/data/insurance.csv              Notebook dataset
 notebooks/insurance.ipynb          Exploratory analysis notebook
 requirements.txt                   Python dependencies
 .streamlit/config.toml             Streamlit theme and server settings
@@ -49,7 +51,7 @@ Use Python 3.10 or newer:
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-streamlit run app.py
+streamlit run streamlit_app/app.py
 ```
 
 ## Author
