@@ -1,74 +1,63 @@
-# Healthcare Expenditure Prediction & Actuarial Cost Analytics
-
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
-[![Scikit-Learn](https://img.shields.io/badge/ML-Regression%20Engine-F7931E.svg)](https://scikit-learn.org/)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
-[![Plotly](https://img.shields.io/badge/Visualization-Plotly%20Interactive-3F4F75.svg)](https://plotly.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
-
 <div align="center">
-  <img src="https://raw.githubusercontent.com/sohailahmed-bsrh/myportfolio/main/assets/images/thumbnail/healthcare-cost-prediction.jpeg" width="850" alt="Healthcare Cost Prediction Preview" style="border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.2);"/>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:152b45,100:2878a7&height=165&section=header&text=Healthcare%20Cost%20Analytics&fontSize=40&fontColor=ffffff&animation=fadeIn" alt="Healthcare cost analytics animated banner" />
+
+### Interactive medical insurance cost analysis and regression benchmarking
+
+[![Streamlit app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/App-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Scikit-learn](https://img.shields.io/badge/Models-Scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+
+[Source repository](https://github.com/sohailahmed-bsrh/medical-insurance-cost-prediction) · [Portfolio](https://sohail.devsil.com) · [LinkedIn](https://www.linkedin.com/in/sohail-ahmed-devsil/)
+
 </div>
 
-## Executive Overview
-The **Healthcare Expenditure Prediction & Actuarial Cost Analytics Platform** provides underwriting teams, health insurers, and health economics researchers with predictive statistical modeling of annual medical claim expenditures. By quantifying the financial impact of lifestyle risk factors (smoking, BMI, age, dependent coverage), this tool facilitates actuarially sound premium pricing and wellness incentive design.
+## Overview
 
-> **Live Production Dashboard:** [Launch Insurance Cost App](https://sohailahmed-bsrh-medical-insurance-cost-prediction-app-ucawro.streamlit.app/)
+This project explores medical insurance costs through an interactive Streamlit dashboard and a companion analysis notebook. The dashboard supports cohort filtering, descriptive analytics, and a held-out comparison of regression models.
 
----
+## Dashboard
 
-## Actuarial Feature Matrix & Regression Factors
+- Filter records by age, region, smoking status, and family coverage.
+- Compare Linear Regression, Ridge, Random Forest, and Gradient Boosting models.
+- Review R², mean absolute error, and root mean squared error on a holdout split.
+- Download the filtered records for follow-up analysis.
 
-| Feature | Type | Range / Values | Actuarial Relevance |
-|---|---|---|---|
-| `Age` | Integer | 18 - 64 years | Baseline biological risk aging curve |
-| `Sex` | Categorical | Male, Female | Actuarial demographic factor |
-| `BMI` | Float | 15.96 - 53.13 kg/m² | Weight-to-height cardiovascular risk index |
-| `Children` | Integer | 0 - 5 dependents | Family policy dependent coverage factor |
-| `Smoker` | Binary | Yes, No | Primary cost multiplier in healthcare claims (+$20,000+ impact) |
-| `Region` | Categorical | Northeast, Northwest, Southeast, Southwest | Geographic cost of care index |
+## Data and method
 
----
+The dashboard loads `data/medical_insurance_data.csv`. The notebook uses `data/insurance.csv`. Model scores describe this bundled dataset and split; they should not be treated as validated pricing guidance for real insurance decisions.
 
-## Local Deployment & Execution
+## Project structure
 
-```bash
-git clone https://github.com/sohailahmed-bsrh/medical-insurance-cost-prediction.git
-cd medical-insurance-cost-prediction
-python -m venv venv
-venv\Scripts\activate
+```text
+app.py                              Streamlit dashboard
+data/medical_insurance_data.csv    Dashboard dataset
+data/insurance.csv                 Notebook dataset
+notebooks/insurance.ipynb          Exploratory analysis notebook
+requirements.txt                   Python dependencies
+.streamlit/config.toml             Streamlit theme and server settings
+README.md
+.gitignore
+```
+
+## Run locally
+
+Use Python 3.10 or newer:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
----
-
-## Author & Engineering Profile
+## Author
 
 <div align="center">
-  <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="115" height="115" style="border-radius: 50%; border: 3px solid #059669;" alt="Sohail Ahmed"/>
-  <br/>
-  <h3>Sohail Ahmed</h3>
-  <p><strong>AI Engineer | Machine Learning Specialist | Full-Stack AI Developer</strong></p>
-  <p>Specialized in computer vision pipelines, deep neural architectures, and scalable machine learning systems.</p>
-
-  <p>
-    <a href="https://github.com/sohailahmed-bsrh" target="_blank">
-      <img src="https://img.shields.io/badge/GitHub-sohailahmed--bsrh-181717?style=flat-square&logo=github" alt="GitHub"/>
-    </a>
-    <a href="https://sohailahmed-bsrh.github.io/myportfolio/" target="_blank">
-      <img src="https://img.shields.io/badge/Portfolio-Live%20Website-0284C7?style=flat-square&logo=google-chrome&logoColor=white" alt="Portfolio"/>
-    </a>
-    <a href="https://wa.me/923295619719" target="_blank">
-      <img src="https://img.shields.io/badge/WhatsApp-%2B92%20329%205619719-25D366?style=flat-square&logo=whatsapp" alt="WhatsApp"/>
-    </a>
-    <a href="mailto:bsrh.tech@gmail.com">
-      <img src="https://img.shields.io/badge/Email-bsrh.tech%40gmail.com-EA4335?style=flat-square&logo=gmail" alt="Email"/>
-    </a>
-  </p>
+  <img src="https://avatars.githubusercontent.com/u/359389843?v=4" width="88" alt="Sohail Ahmed GitHub avatar" /><br />
+  <strong>Sohail Ahmed · AI Engineer and Data Scientist</strong><br />
+  <a href="mailto:sohail.bsrh@gmail.com">Email</a> ·
+  <a href="https://sohail.devsil.com">Portfolio</a> ·
+  <a href="https://github.com/sohailahmed-bsrh">GitHub</a>
 </div>
-
----
-
-### License
-This repository is licensed under the [MIT License](LICENSE) - free for educational, commercial, and research benchmarking.
